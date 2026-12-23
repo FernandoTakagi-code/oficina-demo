@@ -1,5 +1,7 @@
 # Oficina Demo
 
+**[Abrir demonstração interativa na Netlify](https://oficina-demo-takagi.netlify.app/)**
+
 Simulador de orçamento para oficinas mecânicas. Mostra como o motorista pode explicar um problema pelo celular e preparar o primeiro contato com a oficina. O projeto usa uma marca fictícia e roda inteiramente no navegador.
 
 ![Página inicial em tela grande](docs/desktop.jpg)
@@ -47,6 +49,8 @@ O ano deve ficar entre 1900 e o próximo ano. O veículo aceita de 2 a 65 caract
 Com Node.js 22 ou superior, execute `node --test tests/regras.test.cjs`. Para conferir a interface, teste o menu no celular, a seleção do serviço, entradas inválidas e o fechamento da janela com Escape.
 
 ## Publicação na Netlify
+
+A versão atual foi publicada manualmente. Alterações neste repositório exigem um novo envio da pasta `public` ao projeto existente até que a integração com Git seja ativada.
 
 Importe este repositório, selecione a branch `main`, deixe o comando de build vazio e use `public` como diretório de publicação. A configuração está no arquivo `netlify.toml`. Na publicação manual, envie somente a pasta `public`. Para atualizar automaticamente a cada push, mantenha a integração Git ativa.
 
