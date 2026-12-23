@@ -155,3 +155,5 @@ header{gap:9px}
 }
 
 @media(max-width:389px){header .outline{font-size:0;gap:0;padding:8px 10px}header .outline svg{width:22px}}
+
+[hidden]{display:none!important}#send{display:block;margin-top:16px}@media(max-width:389px){header .outline{font-size:13px;padding:8px}.logo{font-size:18px}}

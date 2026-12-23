@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Oficina Demo | Painel de pedidos</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/painel.css">
+<script defer src="/api.js"></script><script defer src="/painel.js"></script></head>
+<body><div class="top"><header class="wrap"><a class="logo" href="/"><i></i>OFICINA<em>DEMO</em></a><button id="exit" hidden>Sair</button></header></div>
+<main class="wrap"><section id="login" hidden><h1>Área da oficina<span>.</span></h1><p>Entre com o código privado da sua demonstração. Se é sua primeira vez, crie uma oficina de teste.</p>
+<form><label>Código de acesso<input id="key" required type="password" autocomplete="current-password" placeholder="Cole seu código privado"></label><button class="primary">Entrar</button></form>
+<button class="text" id="new">Criar oficina de teste</button></section>
+<p role="alert" id="error"></p>
+<section id="desk" hidden><div class="line"><h1>Pedidos<span>.</span></h1><button id="share" class="primary">Copiar link do cliente</button></div>
+<p>Envie o link do cliente para testar em outro celular. Use apenas dados fictícios.</p>
+<details><summary>Acesso em outro aparelho</summary><p>Abra a Área da oficina e entre com o código abaixo. Ele dá acesso aos pedidos e fica salvo neste navegador até você sair. Guarde-o antes de sair.</p><input id="secret" readonly aria-label="Código privado"><button class="text" id="copy">Copiar código privado</button><label>Link para enviar pedidos<input id="client" readonly></label></details>
+<div class="tools"><select id="filter" aria-label="Filtrar pedidos"><option value="">Todas as etapas</option></select><button id="refresh" class="text">Atualizar</button><small id="count"></small></div>
+<p role="status" id="note"></p><div id="orders"></div>
+<article id="empty" hidden><h2>Nenhum pedido por aqui.</h2><p>Abra a página do cliente para enviar um exemplo. Depois, volte e atualize a lista.</p><a target="_blank" rel="noopener" id="start" class="text">Abrir página do cliente</a></article>
+</section></main></body></html>

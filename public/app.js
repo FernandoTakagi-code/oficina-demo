@@ -26,15 +26,20 @@ function site(){
  }
  $('.fill').onclick=fill;$('#example').onclick=()=>{openForm();fill()}
  document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>openForm())
- document.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>result('Prévia do WhatsApp','Exemplo de primeiro contato.','Olá, Oficina Demo! Gostaria de confirmar o horário de atendimento.'))
+
  $('.close').onclick=()=>box.close()
  form.onsubmit=async e=>{
   e.preventDefault();let btn=$('[type=submit]');btn.disabled=true;$('#error').textContent=''
   try{
    const d=normalize(Object.fromEntries(new FormData(form)))
-   result('Pedido preparado','Confira como ficaria a mensagem no WhatsApp.',
-   'Olá, Oficina Demo! Sou '+d.name+'. Gostaria de um orçamento.\nVeículo: '+d.car+' • '+d.year+'\nServiço: '+d.service+'\nRelato: '+d.detail)
-  }catch(e){$('#error').textContent=e.message}finally{btn.disabled=false}
+   const linked=new URLSearchParams(location.search).get('oficina')
+   btn.textContent='Enviando…'
+   const shop=linked||(await ownShop()).shop
+   const r=await call('order',{order:d,shop})
+   $('#panelLink').hidden=!!linked
+   result(r.duplicate?'Pedido já recebido':'Pedido recebido','Protocolo #'+String(r.number).padStart(3,'0')+' · Disponível no painel da oficina.',
+   d.car+' • '+d.year+'\n'+d.service+'\n'+d.detail)
+  }catch(e){$('#error').textContent=e.message}finally{btn.disabled=false;btn.textContent='Enviar pedido'}
  }
 }
 site()

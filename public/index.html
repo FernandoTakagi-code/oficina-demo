@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Oficina Demo | Simulador de orçamento</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'none'">
+<title>Oficina Demo | Pedidos de orçamento</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'none'">
 <link rel="stylesheet" href="style.css">
 <script defer src="rules.js">
 </script>
-<script defer src="app.js">
+<script defer src="api.js"></script><script defer src="app.js">
 </script>
 </head>
 <body>
@@ -38,10 +38,7 @@
 <a href="#processo">Como funciona</a>
 <a href="#duvidas">Dúvidas</a>
 </nav>
-<button class="outline" data-chat aria-label="Simular WhatsApp">
-<svg>
-<use href="#wa"/>
-</svg>WhatsApp</button>
+<a class="outline" href="/painel.html">Área da oficina</a>
 <button class="toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
 <svg viewBox="0 0 24 24">
 <path d="M2 6h20M2 12h20M2 18h20"/>
@@ -81,8 +78,8 @@
 <div>
 <h3>Conte o que aconteceu</h3>
 <p>Informe o carro, o ano e o que você percebeu. Se não souber qual serviço precisa, descreva o sintoma.</p>
-<h3>Converse com a oficina</h3>
-<p>O pedido vira uma mensagem pronta para o WhatsApp. A equipe pode pedir mais detalhes ou combinar uma avaliação presencial.</p>
+<h3>Envie o pedido à oficina</h3>
+<p>O pedido aparece na fila da oficina com os dados do veículo, o relato e o contato para retorno.</p>
 <h3>Confira o valor e decida</h3>
 <p>O pedido não autoriza o reparo. Confira as peças, a mão de obra e o prazo antes de aprovar.</p>
 </div>
@@ -124,12 +121,9 @@
 
 <section class="band">
 <div class="wrap end">
-<h2>Simule uma conversa<span>.</span>
+<h2>Acompanhe os pedidos<span>.</span>
 </h2>
-<button class="primary" data-chat>
-<svg>
-<use href="#wa"/>
-</svg> Ver mensagem</button>
+<a class="primary" href="/painel.html">Entrar no painel</a>
 </div>
 </section>
 <footer class="wrap">Modelo fictício de Fernando Takagi. Imagem ilustrativa gerada por IA. Atendimento simulado.</footer>
@@ -141,7 +135,7 @@
 </svg>
 </button>
 <h2 id="heading">Solicitar orçamento</h2>
-<small>Simulação · Use apenas dados fictícios.</small>
+<small>Demonstração online. Use apenas dados fictícios. Os pedidos ficam salvos no servidor.</small>
 <form id="request">
 <label>Serviço<select name="service" required>
 <option value="">Selecione o serviço</option>
@@ -156,11 +150,10 @@
 <label>O que o carro precisa?<textarea required minlength="5" maxlength="420" name="detail" placeholder="Conte o que você percebeu ou quer revisar.">
 </textarea>
 </label>
-<input type="hidden" name="name" value="Alex Demo">
-<input type="hidden" name="phone" value="11900000000">
+<div class="row contact"><label>Nome fictício<input required name="name" maxlength="60" minlength="2" placeholder="Alex Demo"></label><label>Celular fictício com DDD<input name="phone" type="tel" required maxlength="18" placeholder="(11) 90000-0000"></label></div>
 <p id="error" role="alert">
 </p>
-<button class="primary" type="submit">Preparar pedido <svg>
+<button class="primary" type="submit">Enviar pedido <svg>
 <use href="#arrow"/>
 </svg>
 </button>
@@ -171,8 +164,8 @@
 </p>
 <div id="message">
 </div>
-<p>Esta é uma simulação. Nenhuma mensagem foi enviada.</p>
-<button class="primary" id="send">Simular outro pedido</button>
+<p>O pedido não reserva horário nem autoriza reparos.</p><a id="panelLink" class="primary" href="/painel.html">Ver pedido no painel</a>
+<button class="text" id="send">Novo pedido</button>
 </div>
 </dialog>
 

@@ -1,61 +1,44 @@
-# Oficina Demo
+# Oficina Demo | Pedidos e orçamentos
 
-**[Abrir demonstração interativa na Netlify](https://oficina-demo-takagi.netlify.app/)**
+Demonstração para oficinas mecânicas. O cliente informa o veículo e o problema. A oficina recebe o pedido no painel, prepara o orçamento e registra a resposta do cliente. Todo o fluxo funciona sem WhatsApp.
 
-Simulador de orçamento para oficinas mecânicas. Mostra como o motorista pode explicar um problema pelo celular e preparar o primeiro contato com a oficina. O projeto usa uma marca fictícia e roda inteiramente no navegador.
+[Endereço do projeto na Netlify](https://oficina-demo-takagi.netlify.app/) · [Visual do site](docs/desktop.jpg) · [Versão para celular](docs/celular.jpg)
 
-![Página inicial em tela grande](docs/desktop.jpg)
+![Painel com dois pedidos de exemplo](docs/painel.jpg)
 
-[Ver a versão para celular](docs/celular.jpg)
+## Experimentar o sistema
 
-## Experimente em um minuto
+1. Em uma instalação com backend ativo, escolha **Solicitar orçamento**, **Usar dados de exemplo** e **Enviar pedido**. O protocolo aparece após a gravação.
+2. Abra **Ver pedido no painel**. A primeira visita pelo endereço geral cria uma oficina privada de demonstração ao enviar o pedido. Também é possível começar em **Área da oficina → Criar oficina de teste**.
+3. Em **Acesso em outro aparelho**, guarde o código privado. Ele permite consultar e alterar pedidos. Para entrar em outro navegador, cole o código na Área da oficina. Sair remove o código deste navegador. Não há recuperação de acesso.
+4. Para receber pedidos na mesma fila, use **Copiar link do cliente**. Compartilhe somente esse link com quem vai simular o motorista. Ele permite enviar pedidos, sem acesso de leitura à fila. O endereço geral cria ambientes separados por navegador.
+5. Use **Atualizar** no painel. Selecione **Iniciar análise**, informe preço e itens e salve o orçamento. Registre a decisão manualmente após falar com o cliente. A aprovação não é uma assinatura eletrônica.
 
-1. Clique em **Solicitar orçamento** e depois em **Usar dados de exemplo**.
-2. Confira o exemplo de um Onix com ruído ao frear. Experimente mudar o ano ou o relato.
-3. Selecione **Preparar pedido** para ver a mensagem que o motorista poderia enviar.
-4. Clique em **Simular outro pedido** para recomeçar. Também é possível começar pela lista de serviços.
+## Regras
 
-## Escopo e privacidade
+O servidor valida serviço, modelo, ano, descrição e contato. Cada oficina admite até 50 pedidos. Envios idênticos em dez minutos retornam o protocolo anterior. A sequência é Novo → Em análise → Orçamento pronto → Aprovado → Concluído. É possível recusar antes de aprovar. A proposta exige valor positivo em centavos e descrição. Gravações concorrentes usam controle de versão para impedir a perda silenciosa de alterações.
 
-O botão WhatsApp abre uma simulação na própria página. O formulário não envia mensagens, não agenda horários e não calcula preços. Não há banco de dados, painel administrativo, cookies de análise ou integração com a API do WhatsApp neste projeto. Os campos de nome e telefone usam valores fictícios internos. Use apenas exemplos no campo de relato.
+## Executar no computador
 
-A hospedagem pode registrar acessos HTTP. A indicação `noindex` orienta os buscadores, mas qualquer pessoa com o endereço pode abrir a página.
-
-## Executar localmente
-
-Com Python 3 disponível, rode na raiz do projeto:
+Use Node.js 24 e npm. Na pasta do projeto, execute:
 
 ```sh
-git clone https://github.com/FernandoTakagi-code/oficina-demo.git
-cd oficina-demo
-python -m http.server 8080 --bind 127.0.0.1 --directory public
+npm ci
+npm test
+npm start
 ```
 
-Abra [localhost:8080](http://127.0.0.1:8080). No Windows, se necessário, substitua `python` por `py`. Não há pacotes de produção para instalar.
+Abra [a página inicial](http://127.0.0.1:4318/) e [o painel](http://127.0.0.1:4318/painel.html). O servidor local usa SQLite em oficinas.sqlite e aceita apenas conexões deste computador. Para simular dois aparelhos, use navegadores diferentes. Para compartilhar entre aparelhos físicos, publique o backend.
 
-## Código e regras
+## Arquitetura e publicação
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| `public/index.html` | Seções, navegação, formulário e janela de prévia |
-| `public/style.css` | Estilos responsivos, fonte local e preferência por movimento reduzido |
-| `public/app.js` | Lista de serviços, dados de exemplo e montagem da mensagem |
-| `public/rules.js` | Validação e limpeza dos campos |
-| `tests/regras.test.cjs` | Testes das entradas e verificação básica de chamadas externas |
-| `netlify.toml` | Pasta pública e cabeçalhos HTTP |
+- `public/` contém o HTML, estilos, fonte, imagem, formulário, painel, validações e cliente de API.
+- `netlify/functions/pedidos.mjs` recebe POST em `/api/pedidos`. As ações create, list e change usam o código privado via Bearer. A ação order recebe o identificador do link de cliente. O servidor armazena o resumo criptográfico do código.
+- `local.mjs` usa o mesmo manipulador com um adaptador SQLite. Na Netlify, o armazenamento é Netlify Blobs com leitura consistente.
+- `tests/` cobre validações, isolamento, duplicidade e transições. O arquivo netlify.toml define a pasta pública. Publique com a CLI da Netlify a partir da raiz após vincular ao projeto correto, ou importe a branch main. O envio da pasta public isolada deixa a API indisponível.
 
-O ano deve ficar entre 1900 e o próximo ano. O veículo aceita de 2 a 65 caracteres e o relato de 5 a 420. A categoria precisa pertencer à lista de serviços, que inclui a opção **Não sei identificar**.
+## Limites da demonstração
 
-Com Node.js 22 ou superior, execute `node --test tests/regras.test.cjs`. Para conferir a interface, teste o menu no celular, a seleção do serviço, entradas inválidas e o fechamento da janela com Escape.
+Use apenas dados fictícios. Os pedidos persistem no servidor. O código privado fica no armazenamento local do navegador. O protótipo não oferece gestão de usuários, revogação, expiração ou exclusão automática. Antes de atender clientes reais, implementar contas individuais, controle de acesso, retenção e exclusão, registros de auditoria e cópias de segurança. Não há disparo de mensagens, agenda nem cobrança.
 
-## Publicação na Netlify
-
-A versão atual foi publicada manualmente. Alterações neste repositório exigem um novo envio da pasta `public` ao projeto existente até que a integração com Git seja ativada.
-
-Importe este repositório, selecione a branch `main`, deixe o comando de build vazio e use `public` como diretório de publicação. A configuração está no arquivo `netlify.toml`. Na publicação manual, envie somente a pasta `public`. Para atualizar automaticamente a cada push, mantenha a integração Git ativa.
-
-## Adaptação para uma oficina
-
-Confirme a autorização para usar a identidade, os serviços, os contatos e as imagens do estabelecimento. Antes de atender pedidos reais, defina quem recebe os dados, quais informações são necessárias e como o cliente confirma o envio. Um eventual backend deve validar os campos novamente e restringir o acesso aos pedidos.
-
-Desenvolvido por [Fernando Takagi](https://github.com/FernandoTakagi-code). Imagem ilustrativa gerada por IA. Fonte Figtree distribuída sob a [SIL Open Font License](public/OFL.txt).
+Projeto de Fernando Takagi. Marca fictícia, fotografia ilustrativa gerada por IA e fonte Figtree sob [licença OFL](public/OFL.txt).

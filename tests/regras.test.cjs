@@ -8,10 +8,11 @@ test('Aceita cada serviço e normaliza espaços',()=>{
 test('Rejeita ano inválido, relato curto, veículo vazio e serviço desconhecido',()=>{
   for(const campo of [{year:'1800'},{year:'2999'},{detail:'a'},{car:' '},{service:'Teste'}])assert.throws(()=>normalize({...pedido,...campo}))
 })
-test('O formulário não envia dados para um servidor',()=>{
+test('Interface delega comunicações ao módulo de API',()=>{
   const fs=require('node:fs')
   for(const file of ['index.html','app.js','rules.js']){
     const src=fs.readFileSync(require('node:path').join(__dirname,'../public',file),'utf8')
     assert.doesNotMatch(src,/fetch\s*\(|XMLHttpRequest|wa\.me|sendBeacon|localStorage|<form[^>]*action=/i)
   }
 })
+
