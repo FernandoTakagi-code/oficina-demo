@@ -1,0 +1,157 @@
+/* Keep OFL.txt with this file. */
+:root { --taste-gap-figtree: -0.01em; }
+.ts-title {
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 815;
+  letter-spacing: var(--taste-gap-figtree);
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("figtree.woff2") format("woff2");
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#777 #eee}
+body{margin:0;font:500 17px/1.5 Figtree,Arial,sans-serif;color:#18191a;--red:#ff3e2e;--dark:#151616;--line:#dededc}
+::selection{background:#ffd1cc;color:#161616}
+:focus-visible{outline:3px solid #348df8;outline-offset:4px}
+a,button{color:inherit;text-decoration:none;text-underline-offset:4px;display:inline-flex;align-items:center;gap:10px;font:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+button:disabled{opacity:.6}
+svg{height:22px;width:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.defs{position:absolute;width:0;height:0}
+.wrap{width:min(86%,1240px);margin:auto}
+
+.hero{color:white;background:linear-gradient(90deg,#09090961,transparent 80%),linear-gradient(#0009,transparent 30%),url(motor.jpg) center center/cover;position:relative}
+
+header,nav,.actions,.end,.row{display:flex;align-items:center}
+header{height:94px;justify-content:space-between;border-bottom:1px solid #ffffff38;position:relative;z-index:2}
+
+.logo{font-weight:900;font-size:31px;letter-spacing:-1.2px;transform:skew(-11deg);line-height:1;gap:0}
+.logo i{background:var(--red);height:22px;width:6px;box-shadow:-9px 0 var(--red),-18px 0 var(--red);transform:skew(-14deg);margin:0 9px 0 21px}
+.logo em,span{color:var(--red);font-style:normal}
+nav{gap:36px;font-size:16px}
+nav a:hover,.actions a:hover{color:#ff857d}
+.outline,.primary{border-radius:8px;font-size:16px;font-weight:720;padding:12px 21px;transition:background .18s}
+.outline{border:1px solid #fff9;background:#16161655}
+.outline:hover{background:#333}
+.toggle{display:none}
+.intro{padding:clamp(78px,9vw,150px) 0 clamp(93px,10vw,165px)}
+.place{font-size:16px;font-weight:600;gap:7px}
+.place svg{color:#ff5042;width:20px}
+
+h1,h2,h3,p,blockquote{margin:0}
+h1,h2{line-height:1.01;font-weight:815;letter-spacing:-.04em}
+h1{font-size:clamp(64px,6.65vw,96px);margin:23px 0}
+h2{font-size:clamp(36px,3.9vw,58px)}
+h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
+p{color:#585958;max-width:50ch;margin:12px 0 22px}
+.intro p{font-size:clamp(18px,1.45vw,22px);max-width:40ch;color:#e4e2e0;text-wrap:pretty}
+.actions{gap:34px;margin-top:34px;font-weight:660}
+.primary{background:#d9291e;color:white;padding:17px 24px;gap:16px;justify-content:center}
+.primary:hover{background:#b62017}
+.primary svg,.service svg{transition:transform .25s}
+.primary:hover svg,.service:hover svg{transform:translateX(4px)}
+.actions a svg{width:17px}
+
+.block,.split,.end{padding-block:clamp(60px,6.5vw,105px)}
+.block h2{margin-bottom:38px}
+#list{display:grid;grid-template-columns:1fr 1fr;column-gap:6%}
+.service{display:flex;text-align:left;align-items:center;gap:22px;padding:27px 0;border-top:1px solid var(--line)}
+.service strong{font-size:23px;letter-spacing:-.02em}
+.service small{display:block;color:#5e5e5e;font-size:16px;margin-top:3px}
+.service svg:first-child{width:42px;height:42px;stroke-width:1.55;color:#d9291e}
+.service svg:last-child{margin-left:auto}
+.service:hover strong,.text{color:#b42118}
+.band{background:var(--dark);color:white}
+.band p{color:#c6c6c6;margin:8px 0 30px}
+.split{display:grid;grid-template-columns:42% 49%;justify-content:space-between;gap:28px}
+.split h2{max-width:14ch}
+.split+.split{border-top:1px solid var(--line)}
+.sample{border-left:4px solid #db2b1e;padding-left:28px}
+blockquote{font-size:clamp(21px,2vw,30px);line-height:1.32;margin:10px 0 22px}
+.text{font-weight:720}
+.text:hover{text-decoration:underline}
+details{border-bottom:1px solid var(--line)}
+summary{font-size:20px;font-weight:670;padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary:after{content:'+';color:#bb2319}
+details[open] summary:after{content:'−'}
+.end{justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer{color:#585958;padding:27px 0;font-size:14px}
+
+dialog{width:min(94%,565px);border:none;border-radius:16px;padding:32px;color:inherit}
+dialog::backdrop{background:#070809c9}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;top:16px;right:14px;padding:8px}
+dialog h2{font-size:31px;margin:0 28px 10px 0}
+dialog small{color:#575757}
+form{margin-top:22px}
+label{display:block;font-weight:650;font-size:15px;min-width:0;margin-bottom:15px}
+input,select,textarea{display:block;margin-top:5px;padding:11px;width:100%;background:#fafaf9;border:1px solid #a7a7a7;color:inherit;border-radius:7px;font:500 16px Figtree,Arial,sans-serif;caret-color:#c6251c}
+textarea{resize:vertical;min-height:85px}
+input::placeholder,textarea::placeholder{color:#6d6d6d}
+.row{gap:14px}
+.row label{flex:1}
+.row:not(.contact) label:first-child{flex:2.3}
+form button{width:100%;justify-content:center}
+.fill{font-size:15px;margin-top:14px}
+#error,[role=alert]{color:#ac1d14;margin:8px 0}
+#message{background:#eff4f0;border-radius:10px;padding:18px;white-space:pre-line;overflow-wrap:anywhere}
+
+.admin{padding:40px 0;background:#f4f4f2;font-variant-numeric:tabular-nums}
+.admin h1{font-size:44px}
+.admin article{margin:16px 0;padding:24px;border-radius:14px;background:white;overflow-wrap:anywhere}
+.admin button{margin:8px 12px 0 0}
+.admin select{max-width:300px}
+.admin strong{color:#a91c13}
+
+@media(max-width:930px){nav{gap:18px}
+.wrap{width:90%}
+.hero{background-position:55% center}
+.intro p{max-width:34ch}
+.service{gap:12px}
+.service strong{font-size:20px}
+}
+
+@media(max-width:760px){header{height:72px;gap:16px}
+.logo{font-size:23px}
+.logo i{width:4px;height:17px;box-shadow:-7px 0 var(--red),-14px 0 var(--red);margin:0 6px 0 16px}
+header .outline{margin-left:auto;font-size:14px;padding:8px 11px;gap:6px}
+.outline svg{width:19px}
+.toggle{display:flex;padding:9px 0 9px 4px}
+nav{display:none}
+nav.open{display:grid;position:absolute;top:100%;background:#171717;left:0;right:0;padding:24px;border-radius:10px}
+.hero{background:#090909;isolation:isolate}
+.hero:before{content:'';position:absolute;inset:0 0 auto;height:clamp(355px,89vw,490px);z-index:-1;background:linear-gradient(#050505c4,transparent 29%,transparent 52%,#090909),url(motor.jpg) 90% 50%/cover}
+.intro{padding:clamp(172px,44vw,290px) 0 56px}
+.place{font-size:14px}
+h1{font-size:clamp(44px,12.8vw,74px);margin:14px 0 17px}
+.intro p{font-size:17px}
+.actions{gap:20px;flex-wrap:wrap;margin-top:24px;font-size:15px}
+.primary{font-size:15px;padding:15px 17px;gap:9px}
+#list,.split{grid-template-columns:1fr}
+.block h2{margin-bottom:24px}
+.service{padding:21px 0}
+.service svg:first-child{width:34px}
+.service small{font-size:15px}
+.split h2{max-width:17ch}
+dialog{padding:26px 18px}
+dialog h2{font-size:25px}
+.contact{display:block}
+summary{font-size:18px}
+.admin h1{font-size:36px}
+}
+
+@media(max-width:380px){.actions a{display:none}
+header{gap:9px}
+.logo{font-size:20px}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+*{transition:none!important}
+}
+
+@media(max-width:389px){header .outline{font-size:0;gap:0;padding:8px 10px}header .outline svg{width:22px}}
